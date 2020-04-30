@@ -12,7 +12,8 @@ Launch PowerTunnel and start the server. In the PowerTunnel folder will be appea
 
 ## Configuring DPI circumvention-related lists
 ### Filling government blacklist
-At first, you should fill the `government-blacklist.txt`. You need to get blacklist list of the your country government without such markers as `http://`, `https://`, `www.` and etc. Only host name.
+Blocklist is not enabled by default, but it can speed up PowerTunnel performance.
+If you want to use blocklist, you should fill the `government-blacklist.txt`. You need to get blacklist list of the your country government without such markers as `http://`, `https://`, `www.` and etc. Only host name.
 
 For a better DPI bypass fill the `isp-stub.txt`. You should put the your ISP stub address. ISP stub is the page where you are redirected to when connecting to a blocked HTTP website.
 
@@ -25,7 +26,9 @@ You can also block Google Ads servers to get rid of advertising.
 
 # Getting it working
 ## Configuring system-wide proxy
-Go to the your system settings and set PowerTunnel Proxy IP:PORT as your system-wide proxy.
+If you're using Windows, proxy server should've been setup automatically. If it wasn't, follow [this instruction](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/). Proxy IP and port is visible in the PowerTunnel window, i.e.:
+![PowerTunnel Network Settings](https://user-images.githubusercontent.com/51774833/80680203-fd891a80-8ac6-11ea-9e49-451bc9ea1770.png)
+If you're using a Linux distribution/macOS, google instruction for it.
 
 If you're using Windows 10 it's highly recommended to add all Microsoft servers to the exception list.
 
