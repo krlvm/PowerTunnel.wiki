@@ -26,7 +26,7 @@ You can also block Google Ads servers to get rid of advertising.
 
 # Getting it working
 ## Configuring system-wide proxy
-If you're using Windows, proxy server should've been setup automatically. If it wasn't, follow [this instruction](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/). On Windows 10, you can open proxy settings by following <a href="ms-settings:network-proxy">this link</a>. Proxy IP and port is visible in the PowerTunnel window, i.e.:
+If you're using Windows, proxy server should've been setup automatically. If it wasn't, follow [this instruction](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/). On Windows 10, you can open proxy settings by following <a href="ms-settings//:network-proxy">this link</a>. Proxy IP and port is visible in the PowerTunnel window, i.e.:
 ![PowerTunnel Network Settings](https://user-images.githubusercontent.com/51774833/80680203-fd891a80-8ac6-11ea-9e49-451bc9ea1770.png)
 
 If you're using a Linux distribution/macOS, google instruction for it.
