@@ -2,7 +2,7 @@ PowerTunnel is a portable Java-application with simple installation process.
 
 # Prepare workspace
 ## Check Java installation on the your PC
-Required Java 7+ for working. You can get Java from the [official website](https://java.com).
+Required Java 8+ for working. You can get Java from the [official website](https://java.com).
 
 ## Get the binary
 Compile it yourself or download it [here](https://github.com/krlvm/PowerTunnel/releases)
