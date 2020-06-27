@@ -16,3 +16,8 @@ PowerTunnel supports _Erase SNI_ mode that allow you to remove SNI from your HTT
 To do that, we need to replace the original SSL certificate, so you need to install it at the first.
 
 This method may not work anywhere, because some DPI rejects HTTPS requests without SNI or when the SNI is encrypted, also this approach doesn't supported by the most of sites, especially the ones, who checking the SSL certificate.
+
+### Configuring "Erase SNI" in PowerTunnel
+> You do the following actions on your risk.\
+Please, make sure that you run the [genuine build](https://github.com/krlvm/PowerTunnel/releases) of PowerTunnel.\
+PowerTunnel never decrypts your traffic.
