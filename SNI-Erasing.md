@@ -110,6 +110,6 @@ Manual for Windows:
 
 2) Remove the certificate
 
-<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/2.png" alt='Remove the certificate' width="50%"/>
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/2.png" alt='Remove the certificate' width="75%"/>
 
 ### Troubleshooting
