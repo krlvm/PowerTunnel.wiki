@@ -40,7 +40,7 @@ If you're running PowerTunnel in console mode, just add `-erase-sni` key:\
 `$ java -jar PowerTunnel.jar -erase-sni`
 
 You can enable this option from the user interface:\
-<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1-ui.png" alt='Step 1: enable "Erase SNI" from the UI' width="50%"/>
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1/step1-1.png" alt='Step 1: enable "Erase SNI" from the UI' width="60%"/>
 
 _Tip: disable "chunking" option to more stable work_
 
@@ -53,7 +53,53 @@ Clean `government-blocklist.txt` and fill it with a list of the blocked domains 
 All certificates are unique, neither PowerTunnel developers nor someone else has its password. The password is stored in `options.ini`.\
 PowerTunnel never decrypts your traffic.
 
-PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.\
+PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.
+
+Manual for Windows:
+
+1) Open a blocked website
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-1.png" alt="Open a blocked website" width="75%"/>
+
+
+2) Extract the root certificate
+
+* Open connection details
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-1.png" alt="Open connection details" width="75%"/>
+
+* Select "Certificate"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-2.png" alt='Select "Certificate"' width="35%"/>
+
+* Go to "Certification Path -> View certificate"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-3.png" alt='Go to "Certification Path"' width="25%"/>
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-4.png" alt='Click "View certificate"' width="25%"/>
+
+* Go to "Details -> Copy to file"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-5.png" alt='Go to "Details"' width="25%"/>
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-6.png" alt='Click "Copy to file"' width="25%"/>
+
+Follow instructions on your screen and extract the certificate to your desktop
+
+
+3) Install the root certificate
+
+* Open context menu and select "Install Certificate"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-7.png" alt='Open context menu and select "Install Certificate"' width="50%"/>
+
+* Install the certificate to "Trusted Root Certification Authorities"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-8.png" alt='Choose "Local Machine"' width="50%"/>
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-9.png" alt='Install the certificate to "Trusted Root Certification Authorities"' width="50%"/>
+
+4) Clear your browser cache and restart it
 
 ### Removing PowerTunnel Root CA
 ### Troubleshooting
