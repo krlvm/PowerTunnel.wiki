@@ -50,7 +50,7 @@ Clean `government-blocklist.txt` and fill it with a list of the blocked domains 
 
 #### Step 3: install PowerTunnel Root CA
 > The certificate generates on the first run of the PowerTunnel with this option enabled.\
-All certificates are unique, neither PowerTunnel developers nor someone else has its password. The password is stored in `options.ini`.\
+All certificates are unique, neither PowerTunnel developers nor someone else has its password. The password is stored in `settings.ini`.\
 PowerTunnel never decrypts your traffic.
 
 PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.
