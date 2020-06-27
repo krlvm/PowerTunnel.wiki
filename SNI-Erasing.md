@@ -102,4 +102,14 @@ Follow instructions on your screen and extract the certificate to your desktop
 4) Clear your browser cache and restart it
 
 ### Removing PowerTunnel Root CA
+Manual for Windows:
+
+1) Open the "Run" dialog (Win+R) and execute "certlm.msc"
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/1.png" alt='Open the "Run" dialog' width="30%"/>
+
+2) Remove the certificate
+
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/2.png" alt='Remove the certificate' width="30%"/>
+
 ### Troubleshooting
