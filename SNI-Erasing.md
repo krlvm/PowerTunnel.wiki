@@ -121,7 +121,8 @@ If you can't access to a blocked website check `government-blacklist.txt`. If it
 Use "chunking" method or any encrypted connection, such as VPN or Tor.
 
 If you have problems with the Root CA, do following actions:
-1) Remove the Root CA as described above
-2) Open `settings.ini` in PowerTunnel folder
-3) Remove the line starting with `powertunnel.cert.password=`
-4) Run PowerTunnel again
+1) Remove the Root CA from your system as described above
+2) Remove files `powertunnel-root-ca.p12` and `powertunnel-root-ca.pem` in PowerTunnel folder
+3) Open `settings.ini` in PowerTunnel folder
+4) Remove the line starting with `powertunnel.cert.password=`
+5) Run PowerTunnel again
