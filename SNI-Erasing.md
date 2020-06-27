@@ -101,6 +101,8 @@ Follow instructions on your screen and extract the certificate to your desktop
 
 4) Clear your browser cache and restart it
 
+***
+
 ### Removing PowerTunnel Root CA
 Manual for Windows:
 
@@ -111,5 +113,7 @@ Manual for Windows:
 2) Remove the certificate
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/2.png" alt='Remove the certificate' width="75%"/>
+
+***
 
 ### Troubleshooting
