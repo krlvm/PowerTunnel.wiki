@@ -26,8 +26,7 @@ This method may not work anywhere, because some DPI rejects HTTPS requests witho
 
 ### Configuring "Erase SNI" in PowerTunnel
 > You do the following actions on your risk.\
-Please, make sure that you run the [genuine build](https://github.com/krlvm/PowerTunnel/releases) of PowerTunnel.\
-PowerTunnel never decrypts your traffic.
+Make sure that you run a [genuine build](https://github.com/krlvm/PowerTunnel/releases) of PowerTunnel to keep your traffic safe.
 
 #### Step 1: enable "Erase SNI"
 If you're running PowerTunnel in console mode, just add `-erase-sni` key:\
@@ -43,3 +42,8 @@ Global mode is enabled by default, but this method can break the most of unblock
 Clean `government-blocklist.txt` and fill it with a list of the blocked domains in your country.
 
 #### Step 3: install PowerTunnel Root CA
+> The certificate generates on the first run of the PowerTunnel with this option enabled.\
+All certificates are unique, neither PowerTunnel developers nor someone else has its password. The password is stored in `options.ini`.\
+PowerTunnel never decrypts your traffic.
+
+PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.\
