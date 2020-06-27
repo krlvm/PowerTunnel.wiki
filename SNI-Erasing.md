@@ -117,7 +117,7 @@ Manual for Windows:
 ***
 
 ### Troubleshooting
-If you can't access to a blocked website check `government-blacklist.txt`. If it contain the website, this method doesn't work with your ISP's DPI.\
+If you can't access a blocked website check `government-blacklist.txt`. If it contain the website, this method doesn't work with your ISP's DPI. Keep in mind that some websites want to enforce you using their original certificates, so that method can't be applied to them.\
 Use "chunking" method or any encrypted connection, such as VPN or Tor.
 
 If you have problems with the Root CA, do following actions:
