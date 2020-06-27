@@ -1,7 +1,12 @@
-> _**WARNING: this option is experimental and unstable. Please, don't enable SNI Erasing if you're not an advanced PC user and don't have administrator rights.**_
+> _**WARNING:\
+This option is experimental and unstable.\
+Please, don't enable SNI Erasing if you're not an advanced PC user and don't have administrator rights.**_
+
 
 **Applies to:** PowerTunnel v1.12-rc2 and higher\
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing SNI from your HTTPS requests.
+
+***
 
 ### What is SNI
 [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) is an extension to the TLS protocol.
@@ -17,7 +22,18 @@ To do that, we need to replace the original SSL certificate, so you need to inst
 
 This method may not work anywhere, because some DPI rejects HTTPS requests without SNI or when the SNI is encrypted, also this approach doesn't supported by the most of sites, especially the ones, who checking the SSL certificate.
 
+***
+
 ### Configuring "Erase SNI" in PowerTunnel
 > You do the following actions on your risk.\
 Please, make sure that you run the [genuine build](https://github.com/krlvm/PowerTunnel/releases) of PowerTunnel.\
 PowerTunnel never decrypts your traffic.
+
+#### Step 1: enable "Erase SNI"
+If you're running PowerTunnel in console mode, just add `-erase-sni` key:\
+`$ java -jar PowerTunnel.jar -erase-sni`
+
+You can enable this option from the user interface:\
+<img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1-ui.png" alt='Step 1: enable "Erase SNI" from the UI' width="50%"/>
+
+_Tip: disable "chunking" option to more stable work_
