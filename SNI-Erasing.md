@@ -3,14 +3,15 @@ This option is experimental and unstable.\
 Please, don't enable SNI Erasing if you're not an advanced PC user and don't have administrator rights.**_
 
 
-**Applies to:** PowerTunnel v1.12-rc2 and higher\
+**Applies to:** PowerTunnel v1.12-rc2 and higher
+
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing SNI from your HTTPS requests.
 
 **Table of contents:**
 1. [What is SNI](#what-is-sni)
 2. [Configuring "Erase SNI" in PowerTunnel](#configuring-erase-sni-in-powertunnel)
 3. [Removing PowerTunnel Root CA](#troubleshooting)
-4. [Troubleshooting](#troubleshooting)
+4. [Troubleshooting](#removing-powertunnel-root-ca)
 
 ***
 
