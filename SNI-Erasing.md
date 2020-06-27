@@ -8,6 +8,7 @@ Please, don't enable SNI Erasing if you're not an advanced PC user and don't hav
 
 **Table of contents:**
 1. [What is SNI](#what-is-sni)
+2. 
 
 ***
 
