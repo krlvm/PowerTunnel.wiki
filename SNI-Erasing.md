@@ -3,3 +3,16 @@
 **Applies to:** PowerTunnel v1.12-rc2 and higher\
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing SNI from your HTTPS requests.
 
+### What is SNI
+[Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) is an extension to the TLS protocol.
+
+When you're attempting to connect to a HTTP website, the hostname is passed in the request headers, which are unencrypted.\
+If you're connecting with HTTPS, the request headers are encrypted, but the hostname can be read from SNI in ClientHello packet. That's how your ISP blocking HTTPS websites.
+
+We have to remove or encrypt SNI to bypass filtering.\
+In recent years, ESNI - Encrypted SNI - has been developed to encrypt the hostname, but it's still experimental and most websites doesn't support it.
+
+PowerTunnel supports _Erase SNI_ mode that allow you to remove SNI from your HTTPS requests to blocked websites.\
+To do that, we need to replace the original SSL certificate, so you need to install it at the first.
+
+This method may not work anywhere, because some DPI rejects HTTPS requests without SNI or when the SNI is encrypted, also this approach doesn't supported by the most of sites, especially the ones, who checking the SSL certificate.
