@@ -37,3 +37,9 @@ You can enable this option from the user interface:\
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1-ui.png" alt='Step 1: enable "Erase SNI" from the UI' width="50%"/>
 
 _Tip: disable "chunking" option to more stable work_
+
+#### Step 2: fill the government blocklist
+Global mode is enabled by default, but this method can break the most of unblocked websites, so PowerTunnel uses selective SNI erasing.\
+Clean `government-blocklist.txt` and fill it with a list of the blocked domains in your country.
+
+#### Step 3: install PowerTunnel Root CA
