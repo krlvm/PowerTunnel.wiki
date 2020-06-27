@@ -8,7 +8,8 @@ Please, don't enable SNI Erasing if you're not an advanced PC user and don't hav
 
 **Table of contents:**
 1. [What is SNI](#what-is-sni)
-2. 
+2. [Configuring "Erase SNI" in PowerTunnel](#configuring-erase-sni-in-powertunnel)
+3. Troubleshooting (#troubleshooting)
 
 ***
 
@@ -51,3 +52,5 @@ All certificates are unique, neither PowerTunnel developers nor someone else has
 PowerTunnel never decrypts your traffic.
 
 PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.\
+
+### Troubleshooting
