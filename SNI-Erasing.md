@@ -117,3 +117,11 @@ Manual for Windows:
 ***
 
 ### Troubleshooting
+If you can't access to a blocked website check `government-blacklist.txt`. If it contain the website, this method doesn't work with your ISP's DPI.\
+Use "chunking" method or any encrypted connection, such as VPN or Tor.
+
+If you have problems with the Root CA, do following actions:\
+1) Remove the Root CA as described above\
+2) Open `settings.ini` in PowerTunnel folder\
+3) Remove the line starting with `powertunnel.cert.password=`\
+4) Run PowerTunnel again
