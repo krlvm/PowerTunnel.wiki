@@ -1,0 +1,1 @@
+SNI Erasing mode documentation stub
