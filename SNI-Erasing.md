@@ -1,4 +1,4 @@
-> _**This manual is written for outdated version of PowerTunnel, please, update**_
+> _**This manual is written for an outdated version of PowerTunnel, please, update**_
 
 > _**WARNING:\
 This option is experimental and unstable.\
