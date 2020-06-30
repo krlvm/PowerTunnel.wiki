@@ -3,7 +3,7 @@ This option is experimental and unstable.\
 Please, don't enable SNI Tricks if you're not an advanced PC user and don't have administrator rights.**_
 
 
-**Applies to:** PowerTunnel v1.12-rc3 and higher
+**Applies to:** PowerTunnel v1.12 and higher
 
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing or modifying SNI in your HTTPS requests.
 
