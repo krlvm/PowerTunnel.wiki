@@ -37,10 +37,10 @@ _Spoil SNI_ method is more efficient than _Erase SNI_.
 
 ### Configuring SNI Tricks in PowerTunnel
 
-_The manual below is for the PC version of PowerTunnel. PowerTunnel for Android automatically suggests you to install the certificate when you have this option enabled._
-
 > You do the following actions on your risk.\
 **Make sure that you run a genuine build of PowerTunnel ([PC](https://github.com/krlvm/PowerTunnel/releases)/[Android](https://github.com/krlvm/PowerTunnel-Android/releases)) to keep your traffic safe.**
+
+_The manual below is for the PC version of PowerTunnel. PowerTunnel for Android automatically suggests you to install the certificate when you have this option enabled._
 
 #### Step 1: enable "SNI Tricks"
 If you're running PowerTunnel in console mode, just add `-sni-trick [trick]` key, where `[trick]` is `1` for `SPOIL` and `2` for `ERASE`:\
