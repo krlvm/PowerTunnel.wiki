@@ -3,7 +3,9 @@ This option is experimental and unstable.\
 Please, don't enable SNI Tricks if you're not an advanced PC user and don't have administrator rights.**_
 
 
-**Applies to:** PowerTunnel v1.12 and higher
+**Applies to:**
+* PowerTunnel v1.12 and higher
+* PowerTunnel for Android v1.7 and higher
 
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing or modifying SNI in your HTTPS requests.
 
@@ -34,8 +36,11 @@ _Spoil SNI_ method is more efficient than _Erase SNI_.
 ***
 
 ### Configuring SNI Tricks in PowerTunnel
+
+_The manual below is for the PC version of PowerTunnel. PowerTunnel for Android automatically suggests you to install the certificate when you have this option enabled._
+
 > You do the following actions on your risk.\
-Make sure that you run a [genuine build](https://github.com/krlvm/PowerTunnel/releases) of PowerTunnel to keep your traffic safe.
+**Make sure that you run a genuine build of PowerTunnel ([PC](https://github.com/krlvm/PowerTunnel/releases)/[Android](https://github.com/krlvm/PowerTunnel-Android/releases)) to keep your traffic safe.**
 
 #### Step 1: enable "SNI Tricks"
 If you're running PowerTunnel in console mode, just add `-sni-trick [trick]` key, where `[trick]` is `1` for `SPOIL` and `2` for `ERASE`:\
@@ -106,8 +111,7 @@ Follow instructions on your screen and extract the certificate to your desktop
 ***
 
 ### Removing PowerTunnel Root CA
-Manual for Windows:
-
+**Manual for Windows:**
 1) Open the "Run" dialog (Win+R) and execute "certlm.msc"
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/1.png" alt='Open the "Run" dialog' width="40%"/>
@@ -116,15 +120,27 @@ Manual for Windows:
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/2.png" alt='Remove the certificate' width="75%"/>
 
+**Manual for Android:**\
+Go to Settings -> Security -> Trusted Credentials -> User, select "PowerTunnel Root CA" and click "Remove"
+
 ***
 
 ### Troubleshooting
-If you can't access a blocked website check `government-blacklist.txt`. If it contain the website, this method doesn't work with your ISP's DPI. Keep in mind that some websites want to enforce you using their original certificates, so that method can't be applied to them.\
+Seems that this method doesn't work with your ISP's DPI. Keep in mind that some websites want to enforce you using their original certificates, so that method can't be applied to them.\
 Use "chunking" method or any encrypted connection, such as VPN or Tor.
 
-If you have problems with the Root CA, do following actions:
+**Manual for PC:**\
+If you can't access a blocked website check `government-blacklist.txt`.\
+If you still have problems with the Root CA, do following actions:
 1) Remove the Root CA from your system as described above
 2) Remove files `powertunnel-root-ca.p12` and `powertunnel-root-ca.pem` in PowerTunnel folder
 3) Open `settings.ini` in PowerTunnel folder
 4) Remove the line starting with `powertunnel.cert.password=`
 5) Run PowerTunnel again
+
+**Manual for Android:**\
+Just clear data of the PowerTunnel Android application.\
+Open your system settings, find PowerTunnel in applications section, choose "Data" and tap on "Clear data".\
+This also will reset PowerTunnel configuration.
+
+Open an issue in the GitHub repository if you have any questsions.
