@@ -62,14 +62,17 @@ PowerTunnel never decrypts your traffic.
 
 PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.
 
-Manual for Windows:
+1) Go to the PowerTunnel folder, find `powertunnel-root-ca.pem`, copy it to another place, rename it to `powertunnel-root-ca.cer`.\
+You need to [enable "Show file extensions"](https://www.thewindowsclub.com/show-file-extensions-in-windows/) if you're on Windows.
 
-1) Open a blocked website
+<details>
+  <summary>A more complicated way for Windows</summary>
+
+1*) Extract the root certificate
+
+* Open a blocked website
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-1.png" alt="Open a blocked website" width="75%"/>
-
-
-2) Extract the root certificate
 
 * Open connection details
 
@@ -93,8 +96,9 @@ Manual for Windows:
 
 Follow instructions on your screen and extract the certificate to your desktop
 
+</details>
 
-3) Install the root certificate
+2) Install the root certificate
 
 * Open context menu and select "Install Certificate"
 
@@ -106,7 +110,7 @@ Follow instructions on your screen and extract the certificate to your desktop
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-9.png" alt='Install the certificate to "Trusted Root Certification Authorities"' width="50%"/>
 
-4) Clear your browser cache and restart it
+3) Clear your browser cache and restart it
 
 ***
 
