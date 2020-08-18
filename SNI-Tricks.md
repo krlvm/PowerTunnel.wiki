@@ -43,8 +43,18 @@ _Spoil SNI_ method is more efficient than _Erase SNI_.
 _The manual below is for the PC version of PowerTunnel. PowerTunnel for Android automatically suggests you to install the certificate when you have this option enabled._
 
 #### Step 1: enable "SNI Tricks"
-If you're running PowerTunnel in console mode, just add `-sni-trick [trick]` key, where `[trick]` is `1` for `SPOIL` and `2` for `ERASE`:\
+If you're running PowerTunnel in console mode, just add `-sni-trick [trick]` key, where `[trick]` is a number:
+```
+1 - SPOIL
+2 - ERASE
+3 - FAKE (PowerTunnel v1.13 and higher)
+```
+
 `$ java -jar PowerTunnel.jar -sni-trick [trick]`
+
+You need to provide a fake host if you choosed `FAKE` trick: `$ java -jar PowerTunnel.jar -sni-trick [trick] -sni-trick-fake-host [host]`.\
+The fake host is a host of a government resource or a website that is not blocked in your country.\
+You can enter the fake host in user interface since version 1.13.
 
 You can enable this option from the user interface:\
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1/step1-1.png" alt='Step 1: enable "SNI Tricks" from the UI' width="60%"/>
