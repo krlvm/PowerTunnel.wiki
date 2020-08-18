@@ -52,7 +52,8 @@ If you're running PowerTunnel in console mode, just add `-sni-trick [trick]` key
 
 `$ java -jar PowerTunnel.jar -sni-trick [trick]`
 
-You need to provide a fake host if you choosed `FAKE` trick: `$ java -jar PowerTunnel.jar -sni-trick [trick] -sni-trick-fake-host [host]`.\
+You need to provide a fake host if you choosed `FAKE` trick:\
+`$ java -jar PowerTunnel.jar -sni-trick [trick] -sni-trick-fake-host [host]`.\
 The fake host is a host of a government resource or a website that is not blocked in your country.\
 You can enter the fake host in user interface since version 1.13.
 
