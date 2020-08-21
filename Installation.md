@@ -23,7 +23,7 @@ Since v1.8 you can use `-government-blacklist-from [URL]` for auto-fill to autom
 
 _Optional:_ For a better DPI bypass fill the `isp-stub.txt`. You should put the your ISP stub address. ISP stub is the page where you are redirected to when connecting to a blocked HTTP website.
 
-_If you're living in Russia, you can use [this](https://antizapret.prostovpn.org/domains-export.txt) auto-updated list as government blocklist._
+_If you're in Russia, you can use [this](https://antizapret.prostovpn.org/domains-export.txt) auto-updated list as government blocklist._
 
 ### Configuring user lists
 This is optional. You can block domains putting them into `user-blacklist.txt`, trackers and ads for example. If you need to block 2-level domain but need to using 3-level domain of the same website add it to `user-whitelist.txt`
