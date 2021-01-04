@@ -12,8 +12,8 @@ Please, don't enable SNI Tricks if you're not an advanced PC user and don't have
 **Table of contents:**
 1. [What is SNI](#what-is-sni)
 2. [Configuring SNI Tricks in PowerTunnel](#configuring-sni-tricks-in-powertunnel)
-3. [Removing PowerTunnel Root CA](#troubleshooting)
-4. [Troubleshooting](#removing-powertunnel-root-ca)
+3. [Removing PowerTunnel Root CA](#removing-powertunnel-root-ca)
+4. [Troubleshooting](#troubleshooting)
 
 ***
 
@@ -73,8 +73,7 @@ PowerTunnel never decrypts your traffic.
 
 PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install PowerTunnel Root CA.
 
-1) Go to the PowerTunnel folder, find `powertunnel-root-ca.pem`, copy it to another place, rename it to `powertunnel-root-ca.cer`.\
-You need to [enable "Show file extensions"](https://www.thewindowsclub.com/show-file-extensions-in-windows/) if you're on Windows.
+1) Go to the PowerTunnel folder, find `powertunnel-root-ca.cer`. If you don't see it, find `powertunnel-root-ca.pem`, copy it to another place and rename it to `powertunnel-root-ca.cer` (you need to [enable "Show file extensions"](https://www.thewindowsclub.com/show-file-extensions-in-windows/) if you're on Windows). If you're on Linux or macOS, you can install `powertunnel-root-ca.pem`.
 
 <details>
   <summary>A more complicated way for Windows</summary>
@@ -111,7 +110,7 @@ Follow instructions on your screen and extract the certificate to your desktop
 
 2) Install the root certificate
 
-* Open context menu and select "Install Certificate"
+* Open context menu for file `powertunnel-root-ca.cer` and select "Install Certificate"
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-7.png" alt='Open context menu and select "Install Certificate"' width="50%"/>
 
