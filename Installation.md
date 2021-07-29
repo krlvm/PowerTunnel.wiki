@@ -1,6 +1,6 @@
 PowerTunnel is a portable Java-application with simple installation process.
 
-# Prepare workspace
+# Preparing workspace
 ## Check Java installation on the your PC
 Required Java 8 ang higher to run.
 
@@ -8,7 +8,7 @@ You can get Java from the [official website](https://java.com):
 - If your OS is Windows/macOS, launch the installation file downloaded from the site and follow instructions.
 - If you OS is Ubuntu (or Ubuntu-based), open terminal and execute `sudo apt install default-jre`
 
-## Get the binary
+## Getting the binary
 Compile it yourself or download it [here](https://github.com/krlvm/PowerTunnel/releases).
 
 # Configuring PowerTunnel
@@ -30,7 +30,7 @@ This is optional. You can block domains putting them into `user-blacklist.txt`, 
 
 You can also block Google Ads servers to get rid of advertising.
 
-# Getting it work
+# Getting it working
 ## Configuring system-wide proxy
 If you're using Windows, proxy server should've been setup automatically. If it wasn't, follow [this instruction](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/). Proxy IP and port is visible in the PowerTunnel window, i.e.:
 
