@@ -1,44 +1,66 @@
-PowerTunnel is a portable Java-application with simple installation process.
+**Applies to:**
+* PowerTunnel v1.0 and higher
 
-# Preparing workspace
-## Check Java installation on the your PC
-Required Java 8 ang higher to run.
+**Summary:** PowerTunnel is a portable Java application with simple installation process. This article describes how to install PowerTunnel on a PC and configure it.
 
-You can get Java from the [official website](https://java.com):
-- If your OS is Windows/macOS, launch the installation file downloaded from the site and follow instructions.
-- If you OS is Ubuntu (or Ubuntu-based), open terminal and execute `sudo apt install default-jre`
+**Table of contents:**
+1. [Requirements](#requirements)
+2. [Getting the executable](#getting-the-executable)
+3. [Launching PowerTunnel](#launching-powertunnel)
+4. [Configuring proxy server](#configuring-proxy-server)
+5. [Configuring PowerTunnel](#configuring-powertunnel)
+5. [Configuring DPI circumvention](#configuring-dpi-circumvention)
 
-## Getting the binary
-Compile it yourself or download it [here](https://github.com/krlvm/PowerTunnel/releases).
+***
 
-# Configuring PowerTunnel
-Launch PowerTunnel and start the server. In the PowerTunnel folder will be appear configuration files: `government-blacklist.txt`, `user-blacklist.txt`, `user-whitelist.txt` and `isp-stub.txt`.
+### Requirements
+- **Java:** JRE 8 and higher [[Download Java]](https://java.com)
+- **Operating System:** any OS that Java supports (Windows, macOS, GNU/Linux distributions, etc.)
+- **Disk Space:** 20 MB
 
-## Configuring DPI circumvention-related lists
-### Filling government blacklist
-Government blacklist is disabled by default, but it can speed up PowerTunnel performance, so consider finding a blacklist of your country.
-If you want to use blocklist, you should fill the `government-blacklist.txt`. You need to get blacklist list of the your country government without such markers as `http://`, `https://`, `www.` and etc. Only host name.
+### Getting the executable
+You need to obtain a PowerTunnel executable `.jar` file. The official binary can be downloaded from the [Releases](https://github.com/krlvm/PowerTunnel/releases/latest) page, it can also be built manually (you need IntelliJ IDEA to build version <= 1.14, version 1.15 and higher uses Gradle build).
 
-Since v1.8 you can use `-government-blacklist-from [URL]` for auto-fill to automatize its updates.
+After downloading the `.jar` file it is recommended to create a new directory (e.g. `PowerTunnel`) and put the file there.
 
-_Optional:_ For a better DPI bypass fill the `isp-stub.txt`. You should put the your ISP stub address. ISP stub is the page where you are redirected to when connecting to a blocked HTTP website.
+### Launching PowerTunnel
+PowerTunnel can work in two modes: console (headless mode) or graphical (with user interface).
 
-_If you're in Russia, you can use [this](https://antizapret.prostovpn.org/domains-export.txt) auto-updated list as government blocklist._
+To launch PowerTunnel in graphical mode just double-click the file. If it not opening or opening as archive, check properties of the file and make sure it opens with `Java JRE` or `OpenJDK` and not with an archiver.
 
-### Configuring user lists
-This is optional. You can block domains putting them into `user-blacklist.txt`, trackers and ads for example. If you need to block 2-level domain but need to using 3-level domain of the same website add it to `user-whitelist.txt`
+To launch PowerTunnel in console mode open terminal (CLI) in the directory that contains `PowerTunnel.jar` and execute the following command (assuming `JAVA_HOME` is in your Path:
+- to run _with _console window (`java`): `java -Dfile.encoding=UTF-8 -jar PowerTunnel.jar -console`
+- to run _without _console window (`javaw`): `javaw -Dfile.encoding=UTF-8 -jar PowerTunnel.jar -console`
 
-You can also block Google Ads servers to get rid of advertising.
+To stop PowerTunnel launched in console mode press Ctrl+C in the terminal window. If you launched it without a console window, you need to kill `javaw` process - check its arguments to make sure you killing PowerTunnel but not another Java application you're running.
 
-# Getting it working
-## Configuring system-wide proxy
-If you're using Windows, proxy server should've been setup automatically. If it wasn't, follow [this instruction](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/). Proxy IP and port is visible in the PowerTunnel window, i.e.:
+### Configuring proxy server
+After you've launched PowerTunnel, you need to start proxy server to make it work.
 
-![PowerTunnel Network Settings](https://user-images.githubusercontent.com/51774833/80680203-fd891a80-8ac6-11ea-9e49-451bc9ea1770.png)
+![PowerTunnel Network Configuration](https://user-images.githubusercontent.com/51774833/127492182-1b076a28-ae44-4945-b238-0494077d97a2.png)
 
-If you're using a Linux distribution/macOS, google instruction for it.
+The default address of the proxy server is `127.0.0.1:8085`. Customize it if the port is already used. To make PowerTunnel Proxy Server accessible outside the your device, set IP Address to `0.0.0.0` (the server will be accessible from both external IP and localhost) or to a specified IP Address.
 
-_Optional:_ If you're using Windows 10 it's highly recommended to add all Microsoft servers to the exception list.
+Then you need to set the system proxy server. If you're on Windows, PowerTunnel will do it automatically (auto proxy configuration can be disabled though). If you are using another OS, or want to configure the proxy automatically, check [this manual](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/) for Windows or search Google for manual for your GNU/Linux distribution or your macOS version. If you're using Windows 10 it's highly recommended to add all Microsoft servers to the exception list to boost performance.
 
-## Starting PowerTunnel
-Start PowerTunnel Proxy Server. You will be able to access the Internet until it's running. If you will decide to stop using PowerTunnel just stop the server and disable system-wide proxy.
+### Configuring PowerTunnel
+After starting the server for the first time configuration files will appear in the directory: `settings.ini`, `government-blacklist.txt`, `user-blacklist.txt` and some other files.
+
+There's two ways to configure PowerTunnel: from CLI or by modifying `settings.ini`. The latter can be modified via built-in Settings page in GUI mode.
+
+To configure from CLI add the needed arguments to the [launch command](#launching-powertunnel). The list of supported arguments is [here](https://github.com/krlvm/PowerTunnel#launch-arguments)
+
+### Configuring DPI circumvention
+The default settings should work in most cases. If they doesn't work, try different combinations - there's no an "unique" receipe. The most powerful option is [SNI Tricks](https://github.com/krlvm/PowerTunnel/wiki/SNI-Tricks), hovewer, it can broke some websites, so you need to fill the list of the resources that are blocked by your ISP or government (see below).
+
+Performance, stability and accuracy can be improved by filling `government-blacklist.txt`. By default it is in global mode (`*`). Remove the asterisk and write down the list of the blocked websites - one website per line without protocol (i.e. don't write `http://` or `https://`). If you need to access `sub1.example.com` and `sub2.example.com`, but these websites are blocked, the most likely that `example.com` is blocked too - you can write one line instead wroting both urls: `*.example.com`. Hovewer, regexp is not supported.
+
+If you have a website that provides the list in that format, you can fetch it automatically every time you start PowerTunnel - there's an option in version 1.8 and higher called "Government blacklist mirror", to configure it from CLI use `-government-blacklist-from [URL]`.
+
+> If you're in Russia, you can use [this](https://antizapret.prostovpn.org/domains-export.txt) auto-updated list (credits to GoodbyeDPI and AntiZapret)
+
+If your ISP redirects you to their website with message like "This resource is blocked", you can put domain of this page to `isp-stub.txt`, but it doesn't have effect on DPI circumvention.
+
+There's also an option "Apply HTTP tricks to HTTPS packets". It is disabled by default and there's no reason to enable it, it is useless until ISP or government forces you to install their Root CA like in [Kazakhstan in 2019](https://en.wikipedia.org/wiki/Internet_in_Kazakhstan#Root_certificate_man-in-the_middle_attack) - in this case, theoretically, all your HTTPS traffic is HTTP for the DPI.
+
+There's file `user-blocklist.txt` - it can be used to make PowerTunnel also work like a simple firewall. You can put Ad Providers domains there to get rid of ads in all applications that use the proxy.
