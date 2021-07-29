@@ -25,6 +25,10 @@ You need to obtain a PowerTunnel executable `.jar` file. The official binary can
 
 After downloading the `.jar` file it is recommended to create a new directory (e.g. `PowerTunnel`) and put the file there.
 
+There's also some _unofficial_ PowerTunnel Docker containers:
+- [jrandiny/powertunnel-docker](https://github.com/jrandiny/powertunnel-docker)
+- [ackr-8/powertunnel-dockerized](https://github.com/ackr-8/powertunnel-dockerized) - [[Docker Hub]](https://hub.docker.com/r/ackr8/powertunnel)
+
 ### Launching PowerTunnel
 PowerTunnel can work in two modes: console (headless mode) or graphical (with user interface).
 
