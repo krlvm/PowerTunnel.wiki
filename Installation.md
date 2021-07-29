@@ -68,7 +68,7 @@ Applying HTTP tricks to HTTPS. There's also an option "Apply HTTP tricks to HTTP
 
 **DNS / DoH.** PowerTunnel supports resolving hostnames via custom DNS or DoH (DNS over HTTPS) servers and DNSSec.
 
-DNS or DoH server can be specified in Settings GUI or via CLI - add argument `-use-dns-server [URL]`, where URL is recognized as DNS if it's plain IP Address (e.g. `8.8.8.8`) or DoH if it starts with `https://` (e.g. `https://dns.google/dns-query`). If DoH doesn't work, try resolving the domain manually: e.g. `dns.google` IP Address is `8.8.8.8`, so you can type `https://8.8.8.8/dns-query`.
+DNS or DoH server can be specified in Settings GUI or via CLI - add argument `-use-dns-server [URL]`, where URL is recognized as DNS if it's plain IP Address (e.g. `8.8.8.8`) or DoH if it starts with `https://` (e.g. `https://dns.google/dns-query`). If DoH doesn't work, try resolving the domain manually: e.g. `dns.google` IP Address is `8.8.8.8`, so you can type `https://8.8.8.8/dns-query`. List of servers tested with PowerTunnel both PC and Android can be found [there](https://github.com/krlvm/PowerTunnel#dns-over-https).
 
 DNSSec can also be enabled both through the GUI and through the CLI, to enable it through CLI launch PowerTunnel with argument `-use-dns-sec`.
 
