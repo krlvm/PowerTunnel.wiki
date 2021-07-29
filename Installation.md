@@ -9,7 +9,8 @@
 3. [Launching PowerTunnel](#launching-powertunnel)
 4. [Configuring proxy server](#configuring-proxy-server)
 5. [Configuring PowerTunnel](#configuring-powertunnel)
-5. [Configuring DPI circumvention](#configuring-dpi-circumvention)
+6. [Configuring DPI circumvention](#configuring-dpi-circumvention)
+7. [Troubleshooting](#troubleshooting)
 
 ***
 
@@ -48,19 +49,30 @@ After starting the server for the first time configuration files will appear in 
 
 There's two ways to configure PowerTunnel: from CLI or by modifying `settings.ini`. The latter can be modified via built-in Settings page in GUI mode.
 
-To configure from CLI add the needed arguments to the [launch command](#launching-powertunnel). The list of supported arguments is [here](https://github.com/krlvm/PowerTunnel#launch-arguments)
+To configure from CLI add the needed arguments to the [launch command](#launching-powertunnel). The list of supported arguments is [here](https://github.com/krlvm/PowerTunnel#launch-arguments).
 
 ### Configuring DPI circumvention
 The default settings should work in most cases. If they doesn't work, try different combinations - there's no an "unique" receipe. The most powerful option is [SNI Tricks](https://github.com/krlvm/PowerTunnel/wiki/SNI-Tricks), hovewer, it can broke some websites, so you need to fill the list of the resources that are blocked by your ISP or government (see below).
 
-Performance, stability and accuracy can be improved by filling `government-blacklist.txt`. By default it is in global mode (`*`). Remove the asterisk and write down the list of the blocked websites - one website per line without protocol (i.e. don't write `http://` or `https://`). If you need to access `sub1.example.com` and `sub2.example.com`, but these websites are blocked, the most likely that `example.com` is blocked too - you can write one line instead wroting both urls: `*.example.com`. Hovewer, regexp is not supported.
+**ISP Blocklist.** Performance, stability and accuracy can be improved by filling `government-blacklist.txt`. By default it is in global mode (`*`). Remove the asterisk and write down the list of the blocked websites - one website per line without protocol (i.e. don't write `http://` or `https://`). If you need to access `sub1.example.com` and `sub2.example.com`, but these websites are blocked, the most likely that `example.com` is blocked too - you can write one line instead wroting both urls: `*.example.com`. Hovewer, regexp is not supported.
 
 If you have a website that provides the list in that format, you can fetch it automatically every time you start PowerTunnel - there's an option in version 1.8 and higher called "Government blacklist mirror", to configure it from CLI use `-government-blacklist-from [URL]`.
 
 > If you're in Russia, you can use [this](https://antizapret.prostovpn.org/domains-export.txt) auto-updated list (credits to GoodbyeDPI and AntiZapret)
 
-If your ISP redirects you to their website with message like "This resource is blocked", you can put domain of this page to `isp-stub.txt`, but it doesn't have effect on DPI circumvention.
+**ISP Stub List.** If your ISP redirects you to their website with message like "This resource is blocked", you can put domain of this page to `isp-stub.txt`, but it doesn't have effect on DPI circumvention.
 
-There's also an option "Apply HTTP tricks to HTTPS packets". It is disabled by default and there's no reason to enable it, it is useless until ISP or government forces you to install their Root CA like in [Kazakhstan in 2019](https://en.wikipedia.org/wiki/Internet_in_Kazakhstan#Root_certificate_man-in-the_middle_attack) - in this case, theoretically, all your HTTPS traffic is HTTP for the DPI.
+Applying HTTP tricks to HTTPS. There's also an option "Apply HTTP tricks to HTTPS packets". It is disabled by default and there's no reason to enable it, it is completely useless until your ISP or government forces you to install their Root CA like in [Kazakhstan in 2019](https://en.wikipedia.org/wiki/Internet_in_Kazakhstan#Root_certificate_man-in-the_middle_attack) - in this case, theoretically, all your HTTPS traffic looks like HTTP for the DPI and this may be useful.
 
-There's file `user-blocklist.txt` - it can be used to make PowerTunnel also work like a simple firewall. You can put Ad Providers domains there to get rid of ads in all applications that use the proxy.
+**User Blocklist.** There's file `user-blocklist.txt` - it can be used to make PowerTunnel also work like a simple firewall. You can put Ad Providers domains there to get rid of ads in all applications that use the proxy.
+
+**DNS / DoH.** PowerTunnel supports resolving hostnames via custom DNS or DoH (DNS over HTTPS) servers and DNSSec.
+
+DNS or DoH server can be specified in Settings GUI or via CLI - add argument `-use-dns-server [URL]`, where URL is recognized as DNS if it's plain IP Address (e.g. `8.8.8.8`) or DoH if it starts with `https://` (e.g. `https://dns.google/dns-query`). If DoH doesn't work, try resolving the domain manually: e.g. `dns.google` IP Address is `8.8.8.8`, so you can type `https://8.8.8.8/dns-query`.
+
+DNSSec can also be enabled both through the GUI and through the CLI, to enable it through CLI launch PowerTunnel with argument `-use-dns-sec`.
+
+### Troubleshooting
+If you are experiencing problems, it's recommended to check if your Java installation is corrupted. Browse the [issues](https://github.com/krlvm/PowerTunnel/issues) page - maybe you can find a solution there, or open a new one.
+
+If PowerTunnel doesn't circumvent DPI or recently stopped to work, most likely your ISP upgraded its DPI systems - try experimentally changing your PowerTunnel settings, if it still doesn't work let us know anyway by submitting a [new issue](https://github.com/krlvm/PowerTunnel/issues/new).
