@@ -4,8 +4,8 @@ Please, don't enable SNI Tricks if you're not an advanced PC user and don't have
 
 
 **Applies to:**
-* PowerTunnel v1.12 and higher
-* PowerTunnel for Android v1.7 and higher
+- PowerTunnel v1.12 and higher
+- PowerTunnel for Android v1.7 and higher
 
 **Summary:** Internet Service Provider (ISP) filters your HTTPS traffic by looking on SNI - Server Name Indication. This method of filtering can be bypassed by removing or modifying SNI in your HTTPS requests.
 
@@ -60,7 +60,9 @@ You can enter the fake host in user interface since version 1.13.
 You can enable this option from the user interface:\
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step1/step1-1.png" alt='Step 1: enable "SNI Tricks" from the UI' width="60%"/>
 
-_Tip: disable "chunking" option to more stable work_
+> **The following options in combination with SNI Tricks can break even more sites, disable them:**\
+ All HTTP tricks: Dot after Host, Space after GET, Line break before GET, Mix Host case, 21KB Payload\
+ HTTPS Chunking (Fragmentation)
 
 #### Step 2: fill the government blocklist
 Global mode is enabled by default, but this method can break the most of unblocked websites, so PowerTunnel uses selective SNI erasing.\
@@ -78,7 +80,7 @@ PowerTunnel re-crytps your HTTPS session to remove SNI, so you have to install P
 <details>
   <summary>A more complicated way for Windows</summary>
 
-1*) Extract the root certificate
+1) Extract the root certificate
 
 * Open a blocked website
 
@@ -110,6 +112,8 @@ Follow instructions on your screen and extract the certificate to your desktop
 
 2) Install the root certificate
 
+Short way using CLI: `certutil -addstore "Root" powertunnel-root-ca.cer`
+
 * Open context menu for file `powertunnel-root-ca.cer` and select "Install Certificate"
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/step3/step3-7.png" alt='Open context menu and select "Install Certificate"' width="50%"/>
@@ -126,6 +130,9 @@ Follow instructions on your screen and extract the certificate to your desktop
 
 ### Removing PowerTunnel Root CA
 **Manual for Windows:**
+
+Short way using CLI: `certutil -delstore "Root" "PowerTunnel Root CA"`
+
 1) Open the "Run" dialog (Win+R) and execute "certlm.msc"
 
 <img src="https://raw.githubusercontent.com/krlvm/PowerTunnel/wiki-attachments/attachments/erase-sni/remove/1.png" alt='Open the "Run" dialog' width="40%"/>
