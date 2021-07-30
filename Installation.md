@@ -1,6 +1,6 @@
 **Applies to:**
-* PowerTunnel v1.0 and higher
-* PowerTunnel for Android v1.0 and higher
+- PowerTunnel v1.0 and higher
+- PowerTunnel for Android v1.0 and higher
 
 **Summary:** PowerTunnel is a portable Java application with simple installation process. This article describes how to install PowerTunnel on a PC and configure it.
 
