@@ -45,7 +45,7 @@ After you've launched PowerTunnel, you need to start proxy server to make it wor
 
 ![PowerTunnel Network Configuration](https://user-images.githubusercontent.com/51774833/127492182-1b076a28-ae44-4945-b238-0494077d97a2.png)
 
-The default address of the proxy server is `127.0.0.1:8085`. Customize it if the port is already used. To make PowerTunnel Proxy Server accessible outside the your device, set IP Address to `0.0.0.0` (the server will be accessible from both external IP and localhost) or to a specified IP Address.
+The default address of the proxy server is `127.0.0.1:8085`. Customize it if the port is already used. To make PowerTunnel Proxy Server accessible outside your device, set IP Address to `0.0.0.0` (the server will be accessible from both external IP and localhost) or to a specified IP Address.
 
 Then you need to set the system proxy server. If you're on Windows, PowerTunnel will do it automatically (auto proxy configuration can be disabled though). If you are using another OS, or want to configure the proxy automatically, check [this manual](https://www.howtogeek.com/tips/how-to-set-your-proxy-settings-in-windows-8.1/) for Windows or search Google for manual for your GNU/Linux distribution or your macOS version. If you're using Windows 10 it's highly recommended to add all Microsoft servers to the exception list to boost performance.
 
